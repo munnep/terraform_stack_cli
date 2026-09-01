@@ -1,26 +1,14 @@
 component "network" {
   source = "./network"
   inputs = {
+    hostname     = var.hostname
     network_name = var.network_name
-    prefix = var.prefix
+    prefix       = var.prefix
   }
 
   providers = {
-      null = provider.null.this
-      terraform = provider.terraform.this
-  }
-}
-
-component "server" {
-  source = "./server"
-  inputs = {
-    server_name = var.server_name
-    prefix = var.prefix
-    network_name = component.network.network_name
-  }
-
-  providers = {
-      null = provider.null.this
-      terraform = provider.terraform.this
+    http      = provider.http.this
+    null      = provider.null.this
+    terraform = provider.terraform.this
   }
 }

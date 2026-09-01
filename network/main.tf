@@ -6,13 +6,19 @@ variable "prefix" {
   type = string
 }
 
+variable "hostname" {
+  type        = string
+  description = "Hostname to probe via HTTP."
+}
+
 resource "terraform_data" "network" {
   input = "${var.prefix}-${var.network_name}"
 }
 
-resource "null_resource" "router" {
+data "http" "google" {
+  url = "https://${var.hostname}"
 }
 
-
-resource "null_resource" "gateway" {
+output "google_status_code" {
+  value = data.http.google.status_code
 }

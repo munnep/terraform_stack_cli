@@ -1,8 +1,9 @@
-variable "network_name" {
-  type = string
+variable "hostname" {
+  type        = string
+  description = "Hostname to probe via HTTP."
 }
 
-variable "server_name" {
+variable "network_name" {
   type = string
 }
 

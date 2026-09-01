@@ -60,7 +60,7 @@ terraform login
 - **Create a Stack in Terraform Cloud**
   Create a new stack in your Terraform Cloud organization:
   ```bash
-  terraform stacks create -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name>
+  terraform stacks create -organization-name testproject -project-name "Default Project" -stack-name test
   ```
 
 - **Generate Provider Lock Files**
@@ -72,13 +72,13 @@ terraform login
 - **Upload Configuration**
   Upload your current stack configuration to Terraform Cloud:
   ```bash
-  terraform stacks configuration upload -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name>
+  terraform stacks configuration upload -organization-name test -project-name "Default Project" -stack-name test
   ```
 
 - **Monitor Configuration Processing**
   Watch the configuration upload and processing status:
   ```bash
-  terraform stacks configuration watch -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name>
+  terraform stacks configuration watch -organization-name testproject -project-name "Default Project" -stack-name test
   ```
   **Example output:**
   ```
@@ -93,19 +93,19 @@ terraform login
 
   **For test environment:**
   ```bash
-  terraform stacks deployment-group approve-all-plans -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name> -deployment-group-name test_default
+  terraform stacks deployment-group approve-all-plans -organization-name testproject -project-name "Default Project" -stack-name test -deployment-group-name test_default
   ```
 
   **For production environment:**
   ```bash
-  terraform stacks deployment-group approve-all-plans -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name> -deployment-group-name prod_default
+  terraform stacks deployment-group approve-all-plans -organization-name testproject -project-name "Default Project" -stack-name test -deployment-group-name prod_default
   ```
 
 ## Additional Monitoring Commands
 
 - **List deployment runs:**
   ```bash
-  terraform stacks deployment-run list -organization-name <your-org-name> -project-name <your-project-name> -stack-name <your-stack-name> -deployment-group-name <deployment-group-name>
+  terraform stacks deployment-run list -organization-name testproject -project-name "Default Project" -stack-name test -deployment-group-name <deployment-group-name>
   ```
 
 - **Watch a specific deployment run:**
